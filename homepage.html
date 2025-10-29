@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+    body { background-color:#141414; color:#fff; }
+
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 50px; position:fixed; width:100%; top:0; z-index:100; background:rgba(20,20,20,0.9); }
+    header img { width:120px; cursor:pointer; }
+    nav { display:flex; gap:20px; }
+    nav a { color:#fff; text-decoration:none; font-weight:500; cursor:pointer; }
+    nav a:hover { color:#e50914; }
+
+    .hero { height:90vh; display:flex; flex-direction:column; justify-content:center; padding-left:50px; background-size:cover; background-position:center; transition:background-image 1s ease-in-out; }
+    .hero h1 { font-size:3rem; font-weight:700; margin-bottom:20px; }
+    .hero p { font-size:1.2rem; margin-bottom:20px; }
+    .hero button { padding:12px 25px; font-size:1rem; background-color:#e50914; border:none; color:white; cursor:pointer; border-radius:5px; transition:background-color 0.3s; }
+    .hero button:hover { background-color:#f6121d; }
+
+    .section { padding:50px; }
+    .section h2 { font-size:2rem; margin-bottom:20px; }
+    .movies { display:flex; gap:15px; overflow-x:auto; }
+    .movie-card { min-width:200px; border-radius:5px; overflow:hidden; cursor:pointer; transition:transform 0.3s; }
+    .movie-card img { width:100%; display:block; }
+    .movie-card:hover { transform:scale(1.1); }
+
+    .movies::-webkit-scrollbar { height:8px; }
+    .movies::-webkit-scrollbar-thumb { background:#e50914; border-radius:4px; }
+    .movies::-webkit-scrollbar-track { background:#141414; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo" onclick="alert('Logo clicked')">
+    <nav>
+      <a onclick="alert('Home clicked')">Home</a>
+      <a onclick="alert('TV Shows clicked')">TV Shows</a>
+      <a onclick="alert('Movies clicked')">Movies</a>
+      <a onclick="alert('Recently Added clicked')">Recently Added</a>
+      <a onclick="alert('My List clicked')">My List</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <h1>Unlimited movies, TV shows, and more.</h1>
+    <p>Watch anywhere. Cancel anytime.</p>
+    <button onclick="alert('Sign Up clicked')">Sign Up</button>
+  </section>
+
+  <section class="section">
+    <h2>Trending Now</h2>
+    <div class="movies" id="trending"></div>
+  </section>
+
+  <section class="section">
+    <h2>Recommended For You</h2>
+    <div class="movies" id="recommended"></div>
+  </section>
+
+  <script>
+    
+    const heroImages = [
+      'https://wallpapercave.com/wp/wp4056410.jpg',
+      'https://wallpaperaccess.com/full/27641.jpg',
+      'https://wallpaperaccess.com/full/317501.jpg'
+    ];
+    let heroIndex = 0;
+    const hero = document.getElementById('hero');
+    function changeHeroBackground() {
+      hero.style.backgroundImage = `url(${heroImages[heroIndex]})`;
+      heroIndex = (heroIndex + 1) % heroImages.length;
+    }
+    changeHeroBackground();
+    setInterval(changeHeroBackground, 5000);
+
+    
+    const trendingMovies = [
+      'https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg',
+      'https://m.media-amazon.com/images/I/71Ni1WQWfHL._AC_SY679_.jpg',
+      'https://m.media-amazon.com/images/I/91NiHb7bZzL._AC_SY679_.jpg',
+      'https://m.media-amazon.com/images/I/81P6H3oKfOL._AC_SY679_.jpg'
+    ];
+    const recommendedMovies = [
+      'https://m.media-amazon.com/images/I/71sC1s9K-fL._AC_SY679_.jpg',
+      'https://m.media-amazon.com/images/I/81NGkX3p2NL._AC_SY679_.jpg',
+      'https://m.media-amazon.com/images/I/71j0rEt79PL._AC_SY679_.jpg',
+      'https://m.media-amazon.com/images/I/81z3P8j9DSL._AC_SY679_.jpg'
+    ];
+
+    function populateMovies(sectionId, movies) {
+      const container = document.getElementById(sectionId);
+      movies.forEach(movie => {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        const img = document.createElement('img');
+        img.src = movie;
+        img.alt = 'Movie';
+        card.appendChild(img);
+        card.onclick = () => alert('Movie clicked!');
+        container.appendChild(card);
+      });
+    }
+
+    populateMovies('trending', trendingMovies);
+    populateMovies('recommended', recommendedMovies);
+  </script>
+</body>
+</html>
